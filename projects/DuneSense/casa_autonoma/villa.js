@@ -49,14 +49,16 @@ const Villa = (() => {
   const plane=new T.PlaneGeometry()
   function shadow(g,x,z,w,d,h=.009){const m=mesh(g,plane,shade,x,h,z);m.scale.set(w,d,1);m.rotation.x=-PI/2;return m}
   // Merge by finish, retaining vertex colour. Animated pivots stay independent.
-  function bake(g,cast=true){
+  function bake(g,cast=true,spatial=false){
     g.updateWorldMatrix(true,true)
     const inv=g.matrixWorld.clone().invert(),batches=new Map()
     const pos=new T.Vector3(),norm=new T.Vector3(),matrix=new T.Matrix4(),nm=new T.Matrix3()
     g.traverse(m=>{
       if(!m.isMesh)return
       const mat=m.material,paint=mat.isMeshPhongMaterial&&!mat.map&&!mat.transparent
-      const key=paint?'solid'+mat.shininess:mat
+      // Split static opaque batches so the downward sensor skips distant rooms.
+      const cell=spatial?':'+Math.floor(m.matrixWorld.elements[12]/3)+':'+Math.floor(m.matrixWorld.elements[14]/3):''
+      const key=paint?'solid'+mat.shininess+cell:mat
       if(!batches.has(key)){
         const finish=paint?mat.clone():mat
         if(paint){finish.color.set(0xffffff);finish.vertexColors=true}
@@ -483,7 +485,11 @@ const Villa = (() => {
     }
     box(g,0,.31,-12.28,26,.61,.45,stone)
     for(const sign of [-1,1])box(g,sign*12.76,.32,-8.5,.45,.64,8,stone)
-    bake(g);bake(ceiling,false)
+    bake(g,true,!new URLSearchParams(location.search).has('classic'));bake(ceiling,false)
+    for(const group of [g,ceiling]){
+      group.updateMatrixWorld(true)
+      group.traverse(obj=>{obj.matrixAutoUpdate=false})
+    }
     return {ceiling,floor}
   }
   function robot(scene){

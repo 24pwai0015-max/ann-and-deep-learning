@@ -10,8 +10,9 @@ async function compare(){
  const display=document.getElementById('report')
  async function sample(p){
    if(location.search==='?multi'){
-     const r=await MobileFloor.predict(view.floorFrame(p,224),'/multi')
-     return {multi:r.label,ms:r.ms}
+     const pixels=view.floorFrame(p,224)
+     const r=await MobileFloor.predict(pixels,'/multi')
+     return {multi:r.label,ms:r.ms,confidence:r.confidence,unknown:MobileFloor.unfamiliar(pixels)||r.confidence<.85}
    }
    if(location.search==='?candidate'){
      const r=await MobileFloor.predict(view.floorFrame(p,224),'/candidate')

@@ -1,0 +1,118 @@
+{
+  "validation": [
+    {
+      "names": [
+        "mlp_residual_44",
+        "mlp_standard_43"
+      ],
+      "power": 2,
+      "n": 252,
+      "score": 0.19752493894671663,
+      "mae": 0.0867174005561017,
+      "rmse": 0.2139555223106096,
+      "low_mae": 0.10090131786548429,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 30,
+        "missed": 0,
+        "early": 0
+      }
+    },
+    {
+      "names": [
+        "mlp_residual_42",
+        "mlp_shallow_44"
+      ],
+      "power": 3.75,
+      "n": 252,
+      "score": 0.18159090707594694,
+      "mae": 0.07932162614956625,
+      "rmse": 0.19834074784627612,
+      "low_mae": 0.09173192715148097,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 30,
+        "missed": 0,
+        "early": 0
+      }
+    }
+  ],
+  "grid": 1680,
+  "eligible": 99,
+  "routine_b": [
+    {
+      "names": [
+        "mlp_residual_44",
+        "mlp_standard_43"
+      ],
+      "power": 2,
+      "n": 50,
+      "score": 0.13848793133397938,
+      "mae": 0.06778670727907361,
+      "rmse": 0.13632701140184456,
+      "low_mae": 0.06468167797667183,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 1,
+        "missed": 0,
+        "early": 0
+      }
+    },
+    {
+      "names": [
+        "mlp_residual_42",
+        "mlp_shallow_44"
+      ],
+      "power": 3.75,
+      "n": 50,
+      "score": 0.17646056408331479,
+      "mae": 0.08212209398370734,
+      "rmse": 0.1622379919349254,
+      "low_mae": 0.11777309330254918,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 1,
+        "missed": 0,
+        "early": 0
+      }
+    }
+  ],
+  "offset_checks": [
+    {
+      "names": [
+        "mlp_residual_44",
+        "mlp_standard_43"
+      ],
+      "power": 2,
+      "n": 50,
+      "score": 0.15414814557700476,
+      "mae": 0.06842648031197891,
+      "rmse": 0.14309511991630058,
+      "low_mae": 0.11393446919402239,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 1,
+        "missed": 0,
+        "early": 0
+      }
+    },
+    {
+      "names": [
+        "mlp_residual_42",
+        "mlp_shallow_44"
+      ],
+      "power": 3.75,
+      "n": 50,
+      "score": 0.1619038428709605,
+      "mae": 0.08087816193706995,
+      "rmse": 0.1562539158359119,
+      "low_mae": 0.0740964583981032,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 1,
+        "missed": 0,
+        "early": 0
+      }
+    }
+  ]
+}

@@ -95,9 +95,15 @@ const CasaAI=(()=>{
         if(second){
           const [a,b,c]=second.layers
           const q=softmax(dense(dense(dense(normalize(pack,second),a,relu),b,relu),c))
-          const weights=Array.from(p,(v,k)=>sharp?q[k]**5:(v+q[k])**2)
+          const weights=Array.from(p,(v,k)=>sharp===true?q[k]**5:(v+q[k])**2)
           const sum=weights.reduce((a,b)=>a+b,0)
           p=weights.map(v=>v/sum)
+          if(sharp==='balanced'){
+            // Least-squares coefficient fitted on the validation tail of routine A.
+            const blend=0.12235121017201826
+            const peaked=q.map(v=>v**5),mass=peaked.reduce((a,b)=>a+b,0)
+            p=p.map((v,k)=>v+blend*(peaked[k]/mass-v))
+          }
         }
         return total+p.reduce((sum,v,k)=>sum+v*ladder[j][k],0)/2
       },0)

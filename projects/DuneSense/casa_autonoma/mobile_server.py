@@ -39,7 +39,17 @@ if (new/'locked.json').exists() and (new/'candidate.tflite').exists():
     candidate.allocate_tensors()
     ci=candidate.get_input_details()[0]['index']
     co=candidate.get_output_details()[0]['index']
-head_path=base/'phase2d/mixed.npz'
+head_path=base/'phase2e/calibrated.npz'
+scale=None
+if '--calibrated' in sys.argv:
+    report=HERE.parent/'phase2d-results/phase2e.json'
+    if hashlib.sha256(head_path.read_bytes()).hexdigest()!=json.loads(report.read_text())['sha256']:
+        raise ValueError('Phase 2E weights do not match the evaluation')
+    with np.load(head_path) as head:
+        scale=float(head['scale'])
+        if not .25<=scale<=32:raise ValueError('Invalid calibration')
+else:
+    head_path=base/'phase2d/mixed.npz'
 multi=None
 if head_path.is_file():
     with np.load(head_path) as head:
@@ -84,8 +94,10 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/multi':
                 if multi is None:return self.send_error(503)
                 scores=classify_three(x).numpy()[0]
+                if scale is not None:
+                    confidence=float(1/np.exp((scores-scores.max())*scale).sum())
                 order=np.argsort(scores)
-                result=dict(label=['CARPET','TILE','WOOD'][order[-1]],
+                result=dict(confidence=confidence,label=['CARPET','TILE','WOOD'][order[-1]],
                             margin=float(scores[order[-1]]-scores[order[-2]]),
                             ms=1000*(time.perf_counter()-start),engine='Keras')
                 return self.send(json.dumps(result,allow_nan=False).encode(),'application/json')
@@ -100,7 +112,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send(json.dumps(dict(margin=margin,confidence=confidence,ms=ms,reference=ref,engine='Lite' if lite else 'Keras'),allow_nan=False).encode(),'application/json')
 if __name__=='__main__':
     with ThreadingHTTPServer(('127.0.0.1',8767),Handler) as server:
-        url=ORIGIN+'/index.html?cnn=live&film=1#delivery'
+        mode='multi' if scale is not None else 'live'
+        url=ORIGIN+f'/index.html?cnn={mode}&film=1#delivery'
         print(url,flush=True)
         if '--open' in sys.argv:webbrowser.open(url)
         server.serve_forever()

@@ -6,11 +6,12 @@ function startCasa(){
  const local=location.origin==='http://127.0.0.1:8767'
  const requested=new URLSearchParams(location.search).get('cnn')
  const mode=local&&['mobile','compare','adaptive','live','multi'].includes(requested)?requested:'compact'
- const sharp=new URLSearchParams(location.search).get('battery')==='sharp'
+ const batteryMode=new URLSearchParams(location.search).get('battery')
+ const sharp=batteryMode==='sharp'?true:batteryMode==='legacy'?false:'balanced'
  const models=MobileFloor.attach(CasaAI.villa(CasaWeights,view,Casa.dock,sharp),view,mode)
  by('modeBox').hidden=by('mobileHelp').hidden=!local
  by('cnnMode').value=mode
- by('cnnMode').onchange=()=>location.href='index.html?cnn='+by('cnnMode').value+(sharp?'&battery=sharp':'')+(view.mode===4?'&film=1':'')+'#delivery'
+ by('cnnMode').onchange=()=>location.href='index.html?cnn='+by('cnnMode').value+(sharp===true?'&battery=sharp':sharp===false?'&battery=legacy':'')+(view.mode===4?'&film=1':'')+'#delivery'
  by('pair').hidden=mode==='compact'
  const describe=p=>!p.rgb?'Outside scope':p.unfamiliar?(p.mobile&&mode==='multi'?'Unknown · '+p.mobile.label+'?':'Unknown · slow'):p.live&&p.support!==null?(p.support<.85?'Unsure · ':'')+p.label+' · '+Math.round(p.support*100)+'%':p.support===null?p.label+' · '+p.mobile.margin.toFixed(2):p.label+' · '+Math.round(p.support*100)+'%'
  let sim=new Casa.Simulation(models),paused=false,speed=1,tab='',timer,placing=false,lastMessage=0,ctxAudio
@@ -117,7 +118,7 @@ function startCasa(){
    const rows=sim.samples,cols=Object.keys(rows[0]||{})
    if(!cols.length){notify('Wait for the first telemetry reading.');return}
    const data=type==='csv'?[cols.join(','),...rows.map(r=>cols.map(k=>r[k]).join(','))].join('\r\n'):
-     JSON.stringify({source:'Casa Autonoma 3D simulation',units:'m, s, rad, A, V, Wh',checkpoints:{...CasaWeights.digest,batteryDecoder:sharp?'standard43 T=0.2':'residual44+standard43 T=0.5',requestedCNN:mode,spatialFallback:!!models.unavailable},inputs:'Rendered floor camera and RoboBATT replay',missions:sim.history,events:sim.events,telemetry:rows},null,2)
+     JSON.stringify({source:'Casa Autonoma 3D simulation',units:'m, s, rad, A, V, Wh',checkpoints:{...CasaWeights.digest,batteryDecoder:sharp==='balanced'?'Phase 2F balanced':sharp?'standard43 T=0.2':'residual44+standard43 T=0.5',requestedCNN:mode,spatialFallback:!!models.unavailable},inputs:'Rendered floor camera and RoboBATT replay',missions:sim.history,events:sim.events,telemetry:rows},null,2)
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:type==='csv'?'text/csv':'application/json'}))
    a.download='Casa-simulation-'+Date.now()+'.'+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
@@ -287,7 +288,7 @@ function startCasa(){
  let lastDraw=-Infinity,prev=performance.now(),elapsed=0,frames=0,total=0,acc=0,stamp=0
  const input=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
  function loop(now){
-   const real=Math.max(0,(now-prev)/1000),dt=clampTime(real);prev=now;frames++;total+=real
+   const real=Math.max(0,(now-prev)/1000),dt=clampTime(real);prev=now;total+=real
    if(total>=1){
      fps=Math.round(frames/total);frames=0;total=0
      if(by('quality').value==='Auto'&&fps<19&&!eco){
@@ -299,7 +300,7 @@ function startCasa(){
    if(!paused){
      elapsed+=dt;acc+=dt*speed
      const asyncMode=mode==='multi'||mode==='adaptive'||mode==='live'
-     if(asyncMode&&models.pending&&eco)acc=Math.min(acc,1/30)
+     // Async inference must not pause the fixed-step controller.
      if(!asyncMode&&models.pending)acc=Math.min(acc,1/30)
      while(acc>=1/30&&(asyncMode||!models.pending)){
        if(!asyncMode&&mode!=='compact'){
@@ -311,7 +312,7 @@ function startCasa(){
      }
    }
    if(now-stamp>=110){update();stamp=now}
-   if(!models.pending||(!eco&&now-lastDraw>120)){view.draw(sim,elapsed);lastDraw=now
+   if(!models.pending||now-lastDraw>120){view.draw(sim,elapsed);lastDraw=now;frames++
        if(location.search.includes('benchmark=1'))window.dispatchEvent(new CustomEvent('villaFrame',{detail:{done:sim.done,contacts:sim.contacts,water:sim.deliveries.water,failed:sim.failed,offline:!!models.unavailable}}))}
    requestAnimationFrame(loop)
  }

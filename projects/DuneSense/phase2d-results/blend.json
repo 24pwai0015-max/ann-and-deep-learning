@@ -1,0 +1,39 @@
+{
+  "weight": 0.12235121017201826,
+  "validation": {
+    "score": 0.19600319251164677,
+    "mae": 0.0855341659670526,
+    "rmse": 0.2138551721210703,
+    "low_mae": 0.09970783078466414,
+    "alerts": {
+      "margin_pp": 0.25,
+      "crossing_windows": 30,
+      "missed": 0,
+      "early": 0
+    }
+  },
+  "routine_b": {
+    "score": 0.13564509132175007,
+    "mae": 0.06562233467698778,
+    "rmse": 0.13557174428686858,
+    "low_mae": 0.06317623572005937,
+    "alerts": {
+      "margin_pp": 0.25,
+      "crossing_windows": 1,
+      "missed": 0,
+      "early": 0
+    }
+  },
+  "offset_checks": {
+    "score": 0.14647830252739547,
+    "mae": 0.06465668796015263,
+    "rmse": 0.13913486602648206,
+    "low_mae": 0.10467067262660007,
+    "alerts": {
+      "margin_pp": 0.25,
+      "crossing_windows": 1,
+      "missed": 0,
+      "early": 0
+    }
+  }
+}

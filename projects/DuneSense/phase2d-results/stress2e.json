@@ -1,0 +1,16 @@
+{
+  "original": {
+    "n": 256,
+    "correct": 241,
+    "accepted": 0,
+    "acceptedCorrect": 0,
+    "medianMs": 50.10730000003605
+  },
+  "alternate": {
+    "n": 256,
+    "correct": 133,
+    "accepted": 1,
+    "acceptedCorrect": 1,
+    "medianMs": 54.73710000023857
+  }
+}

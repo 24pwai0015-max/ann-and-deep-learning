@@ -10,6 +10,10 @@ const sharpAI=require('./neural.js').create(data,null,extra,true)
 const expectedSharp=require('./sharp-reference.json')
 assert.equal(expectedSharp.length,data.windows.length)
 for(const [i,v] of expectedSharp.entries())assert.ok(Math.abs(v-sharpAI.projected(i))<.00002)
+const balanced=require('./neural.js').create(data,null,extra,'balanced')
+const reference=require('./balanced-reference.json')
+assert.equal(reference.length,data.windows.length)
+for(const [i,v] of reference.entries())assert.ok(Math.abs(v-balanced.projected(i))<.00002)
 if(process.argv.includes('--keras')){
   const targets=require('../outputs/casa_autonoma/keras.json')
   assert.deepEqual(targets.digest,data.digest)
@@ -61,7 +65,8 @@ baseline.order('water')
 baseline.bot.charge=21
 baseline.tick()
 assert.ok(!baseline.divert)
-const test=new Casa.Simulation(ai)
+for(const decoder of [ai,balanced]){
+const test=new Casa.Simulation(decoder)
 test.order('water')
 run(test,s=>s.cargo)
 test.bot.charge=21
@@ -77,6 +82,7 @@ run(test,s=>s.done)
 assert.equal(test.deliveries.water,'Lorenzo')
 assert.equal(test.events.filter(e=>e.message.includes('early return')).length,1)
 console.log('Charged, resumed with water and delivered. Contacts:',test.contacts)
+}
 const live=new Casa.Simulation()
 live.order('water')
 run(live,s=>s.loadSeconds>3&&s.loadWatts>9)

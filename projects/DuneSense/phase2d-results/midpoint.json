@@ -1,0 +1,38 @@
+{
+  "validation": {
+    "score": 0.19181172773746125,
+    "mae": 0.08188199848943772,
+    "rmse": 0.21480931186748575,
+    "low_mae": 0.09602401800411685,
+    "alerts": {
+      "margin_pp": 0.25,
+      "crossing_windows": 30,
+      "missed": 0,
+      "early": 0
+    }
+  },
+  "routine_b": {
+    "score": 0.12891270131182223,
+    "mae": 0.059403316675483084,
+    "rmse": 0.13719249705631167,
+    "low_mae": 0.058529543255257846,
+    "alerts": {
+      "margin_pp": 0.25,
+      "crossing_windows": 1,
+      "missed": 0,
+      "early": 0
+    }
+  },
+  "offset_checks": {
+    "score": 0.13000041240876878,
+    "mae": 0.05797316253435339,
+    "rmse": 0.13251995429300825,
+    "low_mae": 0.07607707262884833,
+    "alerts": {
+      "margin_pp": 0.25,
+      "crossing_windows": 1,
+      "missed": 0,
+      "early": 0
+    }
+  }
+}
