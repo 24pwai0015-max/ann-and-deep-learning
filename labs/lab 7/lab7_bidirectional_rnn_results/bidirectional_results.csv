@@ -1,0 +1,5 @@
+model,parameters,best_val_accuracy,test_accuracy,test_acc_top_half_hidden,test_acc_bottom_half_hidden,train_seconds
+forward,6602,0.704,0.679,0.441,0.3,13.73
+backward,6602,0.756,0.739,0.148,0.498,5.88
+bi_concat,13194,0.838,0.792,0.395,0.5,7.74
+bi_sum,12554,0.822,0.801,0.383,0.507,8.03
