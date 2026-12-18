@@ -1,0 +1,7 @@
+model,cell,units,parameters,best_val_accuracy,test_accuracy,test_loss,train_seconds
+SimpleRNN_32,SimpleRNN,32,2282,0.65,0.633,1.0185,10.99
+LSTM_32,LSTM,32,8138,0.748,0.723,0.7421,9.75
+SimpleRNN_64,SimpleRNN,64,6602,0.704,0.679,0.8208,7.77
+LSTM_64,LSTM,64,24458,0.8,0.767,0.6313,11.97
+SimpleRNN_128,SimpleRNN,128,21386,0.804,0.749,0.6796,9.45
+LSTM_128,LSTM,128,81674,0.81,0.754,0.6712,15.87
