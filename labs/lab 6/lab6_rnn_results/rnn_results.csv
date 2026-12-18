@@ -1,0 +1,5 @@
+model,parameters,best_val_accuracy,test_accuracy,test_loss,train_seconds
+FeedForward,101770,0.874,0.811,0.5267,11.03
+SimpleRNN_32,2282,0.65,0.633,1.0185,5.71
+SimpleRNN_64,6602,0.704,0.679,0.8208,5.97
+SimpleRNN_128,21386,0.804,0.749,0.6796,6.91
