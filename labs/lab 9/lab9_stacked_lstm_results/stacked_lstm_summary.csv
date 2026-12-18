@@ -1,0 +1,6 @@
+model,parameters,seeds,val_acc_mean,test_acc_mean,test_acc_std,train_seconds_mean
+LSTM 1x64,24458,2,0.802,0.763,0.004,17.13
+LSTM 1x128 (wide),81674,2,0.811,0.755,0.001,16.99
+LSTM 2x64 (stacked),57482,2,0.797,0.761,0.0,23.53
+LSTM 3x64 (stacked),90506,2,0.772,0.743,0.016,35.45
+LSTM 2x64 + dropout,57482,2,0.805,0.765,0.011,31.33

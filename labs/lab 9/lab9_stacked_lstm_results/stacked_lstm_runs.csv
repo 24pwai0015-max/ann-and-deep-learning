@@ -1,0 +1,11 @@
+model,seed,parameters,best_val_accuracy,test_accuracy,train_seconds
+LSTM 1x64,42,24458,0.8,0.767,14.87
+LSTM 1x64,43,24458,0.804,0.759,19.4
+LSTM 1x128 (wide),42,81674,0.81,0.754,16.86
+LSTM 1x128 (wide),43,81674,0.812,0.756,17.12
+LSTM 2x64 (stacked),42,57482,0.802,0.761,23.16
+LSTM 2x64 (stacked),43,57482,0.792,0.761,23.9
+LSTM 3x64 (stacked),42,90506,0.752,0.727,31.85
+LSTM 3x64 (stacked),43,90506,0.792,0.759,39.05
+LSTM 2x64 + dropout,42,57482,0.792,0.754,29.44
+LSTM 2x64 + dropout,43,57482,0.818,0.776,33.22
