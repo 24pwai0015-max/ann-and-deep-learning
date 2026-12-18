@@ -1,0 +1,4 @@
+run,trainable_params,best_val_accuracy,test_accuracy,test_loss,train_seconds
+A: scratch,2236682,0.112,0.072,2.89,732.5
+B: feature extraction,12810,0.794,0.822,0.5648,117.4
+C: fine-tuning,1874250,0.81,0.824,0.5536,168.5
