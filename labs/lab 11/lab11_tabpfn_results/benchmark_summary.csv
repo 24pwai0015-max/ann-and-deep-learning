@@ -1,0 +1,13 @@
+dataset,model,accuracy_mean,accuracy_std,roc_auc_mean,log_loss_mean,seconds_mean
+breast_cancer,LogReg,0.9754,0.0099,0.9945,0.0843,0.19
+breast_cancer,RandomForest,0.9561,0.0138,0.9887,0.181,1.01
+breast_cancer,HistGradBoost,0.9649,0.0236,0.9905,0.1451,0.54
+breast_cancer,TabPFN,0.9719,0.0089,0.9952,0.0777,196.03
+wine,LogReg,0.9832,0.0136,1.0,0.0658,0.11
+wine,RandomForest,0.9831,0.0138,0.9993,0.1445,0.93
+wine,HistGradBoost,0.9552,0.0317,0.9956,0.2023,0.25
+wine,TabPFN,0.9944,0.008,1.0,0.0172,11.89
+synthetic_800x20,LogReg,0.7887,0.0228,0.8464,0.495,0.01
+synthetic_800x20,RandomForest,0.8875,0.0273,0.9449,0.3704,1.18
+synthetic_800x20,HistGradBoost,0.885,0.0129,0.9405,0.3463,0.3
+synthetic_800x20,TabPFN,0.9412,0.0188,0.9653,0.1935,61.49
