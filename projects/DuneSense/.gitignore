@@ -1,0 +1,14 @@
+# Local datasets and experiment artifacts
+/data/raw/
+/data/processed/
+/outputs/
+*.keras
+*.npz
+*.joblib
+
+# Python tooling
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.coverage
+.venv/

@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8">
+<title>Casa Autonoma floor camera test</title>
+<canvas id="world"></canvas><pre id="report"></pre>
+<script src="vendor/three.min.js"></script><script src="sim.js"></script><script src="villa.js"></script>
+<script src="neural-data.js"></script><script src="neural.js"></script>
+<script>
+// Geometry is used only for test labels. All classifier inputs come from floorFrame.
+try{
+  const view=Villa.create(document.getElementById('world'))
+  const sim=new Casa.Simulation(),samples=[]
+  view.quality='Eco'
+  view.draw(sim,0)
+  const offset=location.hash==='#final'?1000:0
+  for(const night of [false,true]){
+    view.night(night)
+    for(const rug of [false,true]){
+      let count=0
+      for(let i=1+offset;i<500+offset&&count<32;i++){
+        const x=((i*.61803399)%1-.5)*(rug?6.8:23)
+        const z=(i*.41421356%1)*(rug?3.1:15.5)-(rug?1.35:4)
+        if(!rug&&Math.abs(x)<4.3&&Math.abs(z-.2)<2.45)continue
+        const p={x,z,yaw:i*1.51}
+        if(Casa.blocked(p,sim.objects,.43)||Casa.dist(p,Casa.dock)<1.2)continue
+        const rgb=view.floorFrame(p)
+        samples.push({night,label:rug?'CARPET':'TILE',...p,rgb:btoa(String.fromCharCode(...rgb))})
+        count++
+      }
+    }
+  }
+  document.getElementById('report').textContent=JSON.stringify(samples)
+  if(offset){
+    view.night(false)
+    const rover=new Casa.Simulation(CasaAI.villa(CasaWeights,view,Casa.dock))
+    rover.order('water','Lorenzo')
+    for(let i=0;i<3600&&!rover.done;i++){
+      rover.tick()
+      if(i%90===0)view.draw(rover,rover.time)
+    }
+    const mission=document.createElement('pre')
+    mission.id='mission'
+    mission.textContent=JSON.stringify({digest:CasaWeights.digest.indoor,status:rover.status,
+      recipient:rover.deliveries.water,contacts:rover.contacts,seconds:rover.time,
+      observations:rover.ai.photo.id,labels:[...new Set(rover.samples.map(r=>r.cnn_label))]})
+    document.body.appendChild(mission)
+  }
+}catch(e){document.getElementById('report').textContent=e.stack}
+</script>

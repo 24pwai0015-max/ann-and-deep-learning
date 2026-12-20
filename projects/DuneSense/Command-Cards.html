@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuneSense · Printable command cards</title>
+<style>
+* { box-sizing: border-box }
+body { font: 16px/1.5 "Segoe UI",sans-serif; margin: 0; background: #eef5f3; color: #123b3d }
+main { margin: 24px auto; width: min(95%, 200mm); padding: 9mm; background: white }
+header { display: flex; justify-content: space-between; align-items: center }
+h1 { font-size: 22px; margin: 0 }
+p { font-size: 14px; margin: 8px 0 20px }
+button { background:#00756b; color:white; padding: 10px 14px; border: none; border-radius:6px; cursor:pointer; font:inherit }
+section { display:grid; grid-template-columns:repeat(2,1fr); gap: 5mm; border: none }
+article { display:grid; place-items:center; border: .3mm dashed #999; min-width:0; aspect-ratio: 1.18; padding: 3mm }
+b { display:grid; place-items:center; width:100%; height:100%; border:1.6mm solid black; border-radius:3mm;
+    font:900 min(6.9vw, 17mm)/1 Arial,sans-serif; letter-spacing:-.04em; color:black }
+@page { size: A4 portrait; margin: 12mm }
+@media print {
+  body { background:white }
+  main { width:100%; padding:0; margin:0 }
+  header, p {display:none}
+  article { break-inside:avoid; height:80mm; aspect-ratio:auto }
+  b {font-size:17mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>DuneSense · Command cards</h1><button onclick="window.print()">Print cards</button></header>
+<p>Print at 100% on A4 paper. Cut along the dotted lines and keep the black borders intact.
+Photograph each card in several positions and lighting conditions. For NO_CARD, remove the card and photograph the same background.</p>
+<section>
+<article><b>STOP</b></article><article><b>GO</b></article>
+<article><b>IN</b></article><article><b>OUT</b></article>
+<article><b>LEFT</b></article><article><b>RIGHT</b></article>
+</section>
+</main>
+</body>
+</html>

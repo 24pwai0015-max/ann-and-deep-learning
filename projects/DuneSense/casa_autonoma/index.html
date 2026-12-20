@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Autonoma · DuneSense 3D</title><link rel="stylesheet" href="villa.css"></head>
+<body>
+<canvas id="world" aria-label="Interactive 3D mansion"></canvas>
+<div id="loading">Opening Casa Autonoma…</div>
+<div id="hud" hidden>
+  <div class="shade"></div>
+  <section id="brief" class="glass">
+    <div class="crest"><span class="diamond">✦</span> CASA AUTONOMA</div>
+    <div class="rule"></div>
+    <h1 id="title">Water for Lorenzo</h1>
+    <div id="progress"><i></i><span id="stage">Salone · Ready for service</span></div>
+    <button class="gold" id="start">Start delivery <span>›</span></button>
+    <div id="missionDetails" hidden><div id="bar"><b></b></div><div class="row"><small id="detail"></small><button class="plain" id="cancel">Cancel</button></div></div>
+    <div id="models">
+      <canvas id="photo" width="32" height="32" aria-label="Live downward-facing virtual camera"></canvas>
+      <div><div class="source">LIVE FLOOR CAMERA</div>
+        <div>Indoor CNN <strong id="vision"></strong></div>
+        <div>MLP replay <strong id="reserve"></strong></div>
+      </div>
+    </div>
+  </section>
+  <div id="top">
+    <div class="glass" id="battery"><i><b></b></i><span>84%</span></div>
+    <button id="speed" class="glass" title="Change simulation speed">1×</button>
+    <button id="pause" class="glass" title="Pause or resume (Space)">Ⅱ</button>
+  </div>
+  <div id="mapWrap">
+    <button id="mapButton" title="Open floor plan"><canvas id="map" width="348" height="348"></canvas></button>
+    <div id="location">Salone</div>
+  </div>
+  <div id="tray">
+    <div id="feedback" hidden></div>
+    <nav class="glass">
+      <button data-tab="orders"><svg viewBox="0 0 24 24"><path d="M8 5H4v16h16V5h-4M9 3h6v4H9zM8 12h8M8 16h5"/></svg>Requests <em id="count"></em></button>
+      <button data-tab="views"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Camera</button>
+      <button data-tab="lab"><svg viewBox="0 0 24 24"><path d="M3 19V5m0 14h18M5 13l4-4 4 5 7-9"/></svg>Research</button>
+      <button data-tab="tools" aria-label="Controls" title="Controls"><svg viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></button>
+    </nav>
+  </div>
+  <div id="badge" hidden></div>
+  <aside class="glass" id="panel" hidden>
+    <button class="close" title="Close panel" aria-label="Close panel">×</button>
+    <div id="orders" hidden>
+      <small>DUNESENSE DS-01</small><h2>Resident requests</h2>
+      <div class="pair"><label>Resident<select id="who"></select></label><label>Item<select id="item"></select></label></div>
+      <label class="check"><input type="checkbox" id="urgent">Time-sensitive request</label>
+      <button class="gold" id="order">Assign delivery</button>
+      <form id="phrase"><label>Or type a request<input type="text" placeholder="Bring Isabella tea" id="words" maxlength="88"></label><button>Send</button></form>
+      <div class="row"><h3>Task queue</h3><button class="plain" id="clear">Clear pending</button></div>
+      <div id="jobs"></div>
+      <button id="relocate" class="wide" hidden>Move recipient to another room</button>
+      <label class="check"><input type="checkbox" id="auto">Residents request items automatically</label>
+      <p>Click a person in the scene to choose a recipient. Urgency, distance and waiting time set the order.</p>
+    </div>
+    <div id="views" hidden>
+      <small>CAMERA</small><h2>Explore the villa</h2>
+      <div id="cameras"></div>
+      <p>Drag to look around. Scroll to zoom. Use WASD in free camera. Press H to hide the interface and H again to restore it.</p>
+      <label class="check"><input type="checkbox" id="route" checked>Show planned route</label>
+      <label class="check"><input type="checkbox" id="night">Evening lights</label>
+      <label>Rendering quality<select id="quality"><option>Auto</option><option>Eco</option><option>High</option></select></label>
+    </div>
+    <div id="tools" hidden>
+      <small>SIMULATION</small><h2>Controls</h2>
+      <div class="grid">
+        <button id="manual">Manual drive</button><button id="home">Recharge</button>
+        <button id="block">Add obstacle</button><button id="door">Close kitchen</button>
+        <button id="low">Low battery</button><button id="fault">Motor fault</button>
+      </div>
+      <button id="forecastTest" class="wide">Test MLP return at 21% charge</button>
+      <label class="check"><input type="checkbox" id="roaming" checked>Antonio walks through the salone</label>
+      <label class="check"><input type="checkbox" id="sound">Mission sounds</label>
+      <label>Send an idle rover to a room<select id="room"></select></label>
+      <button id="go" class="wide">Navigate to room</button>
+      <p>WASD drives manually. Space pauses. Escape stops the active task and clears the queue. Use the floor plan to place or remove a planter.</p>
+      <button id="reset" class="gold">Reset simulation</button>
+    </div>
+    <div id="lab" hidden>
+      <small>SIMULATED TELEMETRY</small><h2>Research monitor</h2>
+      <div id="values"></div><canvas id="graph" width="640" height="144"></canvas>
+      <div class="legend"><span>Battery 0–100%</span><span>Current 0–5 A</span><span>Speed 0–1.5 m/s</span></div>
+      <h3>Decision log</h3><div id="log"></div>
+      <div class="grid"><button id="csv">CSV data</button><button id="json">JSON log</button></div>
+      <h3>Travel history</h3>
+      <div id="summary"></div>
+      <canvas id="heat" width="360" height="360" aria-label="Visit density on the floor plan"></canvas>
+      <p>Gold marks time spent in each area. The cyan line traces the actual route. The graph above shows up to 50 seconds of readings.</p>
+      <h3>How the robot decides</h3>
+      <p>The Spatial CNN reads a 32 × 32 view under the rover. It learned tile and carpet from real photos. Marble-style tiles count as tile and the woven rug counts as carpet. The controller slows on carpet or when the score is below 70%. The terrace and charger are outside the model’s scope. A* uses the floor plan for steering.</p>
+      <p>The Residual MLP predicts charge five minutes ahead on a recording from two RoboBATT packs. The robot applies the predicted drop to its simulated charge. This reserve estimate limits speed at 25% and triggers a return at 20.25%. It is a replay scenario, not a calibrated villa runtime estimate.</p>
+    </div>
+  </aside>
+</div>
+<script src="vendor/three.min.js"></script><script src="neural-data.js"></script><script src="neural.js"></script>
+<script src="sim.js"></script><script src="villa.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,2 @@
+# Only for the optional local webcam in Card Studio.
+opencv-python==4.13.0.92
