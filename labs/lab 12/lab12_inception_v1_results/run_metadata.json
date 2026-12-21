@@ -1,0 +1,105 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "tensorflow": "2.20.0",
+    "keras": "3.16.0",
+    "numpy": "2.5.3",
+    "device": "CPU"
+  },
+  "config": {
+    "seed": 42,
+    "train_n": 2000,
+    "val_n": 500,
+    "test_n": 1000,
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "width": 0.25,
+    "input_shape": [
+      32,
+      32,
+      3
+    ],
+    "num_classes": 10
+  },
+  "full_googlenet": {
+    "parameters": 6998552,
+    "multiply_adds": 1581647872,
+    "num_modules": 9
+  },
+  "module_3a_demo": {
+    "naive": {
+      "out_channels": 416,
+      "parameters": 387296,
+      "multiply_adds": 303464448
+    },
+    "reduced": {
+      "out_channels": 256,
+      "parameters": 163696,
+      "multiply_adds": 128049152
+    }
+  },
+  "trainable_params": {
+    "PlainCNN": 293882,
+    "NaiveInception": 684650,
+    "InceptionV1": 108718
+  },
+  "val_accuracy_histories": {
+    "PlainCNN": [
+      0.1120000034570694,
+      0.11999999731779099,
+      0.09200000017881393,
+      0.09399999678134918,
+      0.09799999743700027
+    ],
+    "NaiveInception": [
+      0.13199999928474426,
+      0.09200000017881393,
+      0.1120000034570694,
+      0.09200000017881393,
+      0.09200000017881393
+    ],
+    "InceptionV1": [
+      0.09200000017881393,
+      0.11800000071525574,
+      0.09200000017881393,
+      0.09200000017881393,
+      0.09200000017881393
+    ]
+  },
+  "train_accuracy_histories": {
+    "PlainCNN": [
+      0.2540000081062317,
+      0.36149999499320984,
+      0.4320000112056732,
+      0.49549999833106995,
+      0.534500002861023
+    ],
+    "NaiveInception": [
+      0.21299999952316284,
+      0.28600001335144043,
+      0.3395000100135803,
+      0.37599998712539673,
+      0.39750000834465027
+    ],
+    "InceptionV1": [
+      0.2240000069141388,
+      0.34200000762939453,
+      0.4065000116825104,
+      0.4519999921321869,
+      0.5174999833106995
+    ]
+  },
+  "stdout": [
+    "Full GoogLeNet topology: 6,998,552 parameters, 9 Inception modules.",
+    "Module 3a        | out channels | parameters |  multiply-adds",
+    "Naive (no 1x1)   |          416 |    387,296 |    303,464,448",
+    "With 1x1 reduce  |          256 |    163,696 |    128,049,152",
+    "=> the 1x1 reductions cut parameters 2.4x and multiply-adds 2.4x, and the output is even narrower.",
+    "PlainCNN        | params=  294,810 | MACs=  37,195,776 | val=0.120 | test=0.088 |   96.6s",
+    "NaiveInception  | params=  685,610 | MACs=  78,544,896 | val=0.132 | test=0.086 |  112.7s",
+    "InceptionV1     | params=  110,050 | MACs=  17,935,360 | val=0.118 | test=0.085 |  108.1s",
+    "CAUTION: a small subset, narrow models and 5 epochs cannot reproduce ImageNet-scale behaviour; compare cost, not just accuracy.",
+    "Results and plots saved to: D:\\5th sem\\ann & deep learning\\labs\\lab 12\\lab12_inception_v1_results"
+  ]
+}
