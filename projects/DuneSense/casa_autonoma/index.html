@@ -88,6 +88,7 @@
       <canvas id="heat" width="360" height="360" aria-label="Visit density on the floor plan"></canvas>
       <p>Gold marks time spent in each area. The cyan line traces the actual route. The graph above shows up to 50 seconds of readings.</p>
       <h3>How the robot decides</h3>
+      <p>Live reserve uses simulated voltage and current. After three seconds it projects another 15 seconds at the recent average load. A forecast of 20% or less requests docking independently of the battery replay.</p>
       <p>The Spatial CNN reads a 32 × 32 view under the rover. It learned tile and carpet from real photos. Marble-style tiles count as tile and the woven rug counts as carpet. The controller slows on carpet or when the score is below 70%. The terrace and charger are outside the model’s scope. A* uses the floor plan for steering.</p>
       <p>The Residual MLP predicts charge five minutes ahead on a recording from two RoboBATT packs. The robot applies the predicted drop to its simulated charge. This reserve estimate limits speed at 25% and triggers a return at 20.25%. It is a replay scenario, not a calibrated villa runtime estimate.</p>
     </div>

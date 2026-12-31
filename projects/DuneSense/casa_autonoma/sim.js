@@ -180,6 +180,9 @@ const Casa = (() => {
       this.newest=null;this.cartDir=-1;this.deliveries={};this.door=false;this.waitTime=0
       this.history=[];this.visitor=null
       this.models=models
+      this.loadWatts=0
+      this.loadSeconds=0
+      this.liveReserve=null
       this.ai=models?.evaluate(this.bot)
     }
     get fixed(){return fixtures.concat(this.extras,this.door?[{x:-6,z:2.4,w:.2,d:2.18}]:[])}
@@ -370,6 +373,10 @@ const Casa = (() => {
         this.log('Residual MLP · reserve '+this.ai.reserve.toFixed(1)+'% · early return')
         this.home()
       }
+      if(!this.divert&&this.liveReserve!==null&&this.liveReserve<=20){
+        this.log('Live power · 15 s projection at reserve · early return')
+        this.home()
+      }
       if(!this.active&&!this.goal)this.next()
       if(!this.goal){this.brake();return}
       if(this.dwell>0){this.dwell=Math.max(0,this.dwell-dt);if(!this.dwell)this.transfer();return}
@@ -417,8 +424,17 @@ const Casa = (() => {
       b.amps=this.fault?4.65:.18+(.77*(Math.abs(b.left)+Math.abs(b.right))+(this.cargo?.15:0))*drag(b)
       b.volts=9.4+.026*b.charge-.115*b.amps
       if(!this.charging){
-        const wh=b.volts*b.amps*dt/3600
+        const watts=b.volts*b.amps
+        const wh=watts*dt/3600
         this.energy+=wh;b.charge=Math.max(0,b.charge-wh*24)
+        // Match the villa's 24 percentage points per Wh. Never feed
+        // accelerated single-pack signals to the two-pack RoboBATT network.
+        this.loadWatts+= (watts-this.loadWatts)*(this.loadSeconds ? -Math.expm1(-dt/3) : 1)
+        this.loadSeconds+=dt
+        this.liveReserve=this.loadSeconds>=3?Math.max(0,b.charge-15*this.loadWatts*24/3600):null
+      }else{
+        this.loadSeconds=this.loadWatts=0
+        this.liveReserve=null
       }
       if(blocked(b,this.objects,footprint-.001))this.contacts++
       if(this.time-this.lastSample>=.5-1e-6){
@@ -426,7 +442,7 @@ const Casa = (() => {
         const row={t:this.time,id:this.active?.id||0,room:room(b),state:this.status,x:b.x,z:b.z,yaw:b.yaw,
           left:b.left,right:b.right,speed:b.speed,charge:b.charge,voltage:b.volts,current:b.amps,Wh:this.energy,
           metres:this.metres,nearest:Math.min(...ranges(b,this.objects)),replans:this.replans,contacts:this.contacts,
-          cargo:this.cargo||'',completed:this.done}
+          cargo:this.cargo||'',completed:this.done,discharge_w:this.loadWatts,live_15s:this.liveReserve}
         if(this.ai){
           const {photo,window,start,forecast,reserve,limit,returnEarly}=this.ai
           Object.assign(row,{floor_frame:photo.id,frame_x:photo.x,frame_z:photo.z,frame_time:photo.time,cnn_label:photo.label,cnn_support:photo.support,

@@ -179,6 +179,8 @@ function startCasa(){
      ['Auto speed target','≤ '+limit.toFixed(2)+' m/s'],
      ['RoboBATT #'+window+' · 5 min',fmt(start)+'% → '+fmt(forecast)+'%'],
      ['Adjusted reserve',sim.charging?'Charging':fmt(reserve)+'%'],
+     ['Live power · smoothed',sim.charging?'Charging':fmt(sim.loadWatts)+' W'],
+     ['Live reserve · 15 s',sim.liveReserve===null?'Waiting':fmt(sim.liveReserve)+'%'],
      ['Left / right wheel',fmt(b.left)+' / '+fmt(b.right)+' m/s'],['Travel',fmt(sim.metres)+' m'],['Voltage / current',fmt(b.volts)+' V / '+fmt(b.amps)+' A'],
      ['Energy used',sim.energy.toFixed(3)+' Wh'],['Nearest ray hit',Math.min(...Casa.ranges(b,sim.objects)).toFixed(2)+' m'],
      ['Replans / contacts',sim.replans+' / '+sim.contacts],['Completed / cancelled',sim.done+' / '+sim.failed]]
