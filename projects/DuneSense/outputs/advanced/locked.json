@@ -1,0 +1,22 @@
+{
+  "name": "MobileNetV2",
+  "mode": "all",
+  "flip": false,
+  "alpha": 0.1,
+  "mse": 0.07707126750008896,
+  "correct": 146,
+  "n": 146,
+  "accuracy": 1.0,
+  "macro": 1.0,
+  "auc": 1.0,
+  "matrix": [
+    [
+      62,
+      0
+    ],
+    [
+      0,
+      84
+    ]
+  ]
+}

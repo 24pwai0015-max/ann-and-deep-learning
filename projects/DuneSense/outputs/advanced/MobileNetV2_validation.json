@@ -1,0 +1,398 @@
+[
+  {
+    "name": "MobileNetV2",
+    "mode": "last",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.12061756080269628,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "last",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.10892657773480197,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "last",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.13456431973453517,
+    "correct": 144,
+    "n": 146,
+    "accuracy": 0.9863013698630136,
+    "macro": 0.9860393956779498,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        2,
+        82
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "last",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.11257974989285079,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "last",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.09684562962865535,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "last",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.1275079656039072,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.09817680781229515,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.09557682508413014,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.11519443863363137,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.09173687374824441,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9929763794679367,
+    "auc": 1.0,
+    "matrix": [
+      [
+        61,
+        1
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.0905427072437211,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.11466451510890247,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "all",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.08949298058419543,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "all",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.07707126750008896,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "all",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.10784986538427595,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "all",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.08297268988508948,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "all",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.07281768671720408,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "MobileNetV2",
+    "mode": "all",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.10555110746265342,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  }
+]

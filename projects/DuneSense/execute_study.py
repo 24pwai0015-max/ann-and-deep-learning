@@ -4,7 +4,8 @@ from pathlib import Path
 from time import time_ns
 cells=[]
 env={"__name__":"__main__"}
-for i,cell in enumerate(Path("final_study.py").read_text(encoding="utf8").split("# %%")[1:]):
+source="\n".join(Path(f).read_text(encoding="utf8") for f in ("final_study.py","transfer_study.py"))
+for i,cell in enumerate(source.split("# %%")[1:]):
     kind,src=cell.split("\n",1)
     entry=dict(cell_type="markdown" if kind.strip()=="md" else "code",id=f"part-{i}",metadata={},source=src.strip().splitlines(True))
     cells.append(entry)
@@ -20,4 +21,4 @@ for i,cell in enumerate(Path("final_study.py").read_text(encoding="utf8").split(
             if f.stat().st_mtime_ns>=start-10000000:
                 outs.append(dict(output_type="display_data",metadata={},data={"image/png":base64.b64encode(f.read_bytes()).decode(),"text/plain":[f.name]}))
         entry.update(execution_count=sum(c["cell_type"]=="code" for c in cells),outputs=outs)
-Path("DuneSense.ipynb").write_text(json.dumps(dict(nbformat=4,nbformat_minor=5,metadata={"kernelspec":dict(name="python3",language="python",display_name="Python 3")},cells=cells),indent=1),encoding="utf8")
+Path("DuneSense.ipynb").write_text(json.dumps(dict(nbformat=4,nbformat_minor=5,metadata={"kernelspec":dict(name="python3",language="python",display_name="Python 3")},cells=cells),indent=1)+"\n",encoding="utf8",newline="\n")

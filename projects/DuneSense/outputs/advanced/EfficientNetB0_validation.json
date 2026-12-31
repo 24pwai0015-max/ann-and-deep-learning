@@ -1,0 +1,398 @@
+[
+  {
+    "name": "EfficientNetB0",
+    "mode": "last",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.093554013489062,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "last",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.07874989768569418,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "last",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.09903865438434713,
+    "correct": 144,
+    "n": 146,
+    "accuracy": 0.9863013698630136,
+    "macro": 0.9860393956779498,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        2,
+        82
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "last",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.08388971057643796,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "last",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.07217178989669133,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "last",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.09581815525937401,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.11400406644609481,
+    "correct": 143,
+    "n": 146,
+    "accuracy": 0.9794520547945206,
+    "macro": 0.9790980672870437,
+    "auc": 0.9998079877112135,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        3,
+        81
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.09746797037790468,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.11864048423599223,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.11359463208891013,
+    "correct": 143,
+    "n": 146,
+    "accuracy": 0.9794520547945206,
+    "macro": 0.9790980672870437,
+    "auc": 0.9998079877112135,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        3,
+        81
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.09845601010130539,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.11893260991324019,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "all",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.07743276332075869,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 0.9996159754224271,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "all",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.07248024641537544,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "all",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.09944439639488938,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "all",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.07450310440846236,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 0.9998079877112135,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "all",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.0724442407878808,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "EfficientNetB0",
+    "mode": "all",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.09985193050126624,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  }
+]

@@ -1,0 +1,398 @@
+[
+  {
+    "name": "ResNet50",
+    "mode": "last",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.10283827526947982,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "last",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.09862930592329879,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "last",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.12483501122082023,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "last",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.0819682351455959,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "last",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.0831827355026807,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "last",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.11378994417178477,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.0903167744273027,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 0.9996159754224271,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.11460392846065258,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "texture",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.20410938059058048,
+    "correct": 144,
+    "n": 146,
+    "accuracy": 0.9863013698630136,
+    "macro": 0.9859831029185868,
+    "auc": 0.9998079877112135,
+    "matrix": [
+      [
+        61,
+        1
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.09060765888900571,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 0.9996159754224271,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.11344289177164842,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "texture",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.20185058922144578,
+    "correct": 144,
+    "n": 146,
+    "accuracy": 0.9863013698630136,
+    "macro": 0.9859831029185868,
+    "auc": 0.9998079877112135,
+    "matrix": [
+      [
+        61,
+        1
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "all",
+    "flip": false,
+    "alpha": 0.01,
+    "mse": 0.07934968401520033,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "all",
+    "flip": false,
+    "alpha": 0.1,
+    "mse": 0.09228532790921368,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "all",
+    "flip": false,
+    "alpha": 1.0,
+    "mse": 0.14177477330873117,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "all",
+    "flip": true,
+    "alpha": 0.01,
+    "mse": 0.07168014093762633,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "all",
+    "flip": true,
+    "alpha": 0.1,
+    "mse": 0.08370612469634534,
+    "correct": 145,
+    "n": 146,
+    "accuracy": 0.9931506849315068,
+    "macro": 0.9930059880239521,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        1,
+        83
+      ]
+    ]
+  },
+  {
+    "name": "ResNet50",
+    "mode": "all",
+    "flip": true,
+    "alpha": 1.0,
+    "mse": 0.13499451297183362,
+    "correct": 146,
+    "n": 146,
+    "accuracy": 1.0,
+    "macro": 1.0,
+    "auc": 1.0,
+    "matrix": [
+      [
+        62,
+        0
+      ],
+      [
+        0,
+        84
+      ]
+    ]
+  }
+]

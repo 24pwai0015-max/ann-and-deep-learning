@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib,shutil,json
 base=Path('outputs/final')
-dest=Path('outputs/Submission')
+dest=Path('outputs/Submission-224')
 dest.mkdir(parents=True,exist_ok=True)
 files=set()
 for pattern in ['FINAL.md','DuneSense.ipynb','final_study.py','execute_study.py','config.py','datasets_real.py','fetch*.py',
@@ -13,7 +13,9 @@ for pattern in ['FINAL.md','DuneSense.ipynb','final_study.py','execute_study.py'
                 'outputs/optimization/architectures/cnn_selection.json','outputs/optimization/architectures/mlp_selection.json',
                 'outputs/indoor/extended.keras','outputs/indoor/*.json','outputs/casa_autonoma/floor-*','outputs/casa_autonoma/keras.json',
                 'outputs/final/*.json','outputs/final/*.csv','outputs/final/*.keras','outputs/final/data.png','outputs/final/learning.png',
-                'outputs/final/mistakes.png','outputs/final/errors.png']:
+                'outputs/final/mistakes.png','outputs/final/errors.png','outputs/final/transfer.png',
+                'transfer_study.py','outputs/advanced/*.json','outputs/advanced/MobileNetV2_normal.npz',
+                'outputs/advanced/heldout.npz','outputs/advanced/DuneSense224.keras']:
     files.update(f for f in Path('.').glob(pattern) if f.is_file() and not f.name.startswith('.'))
 for suffix in ('pdf','pptx'):
     f=next(base.glob('DuneSense *.'+suffix))

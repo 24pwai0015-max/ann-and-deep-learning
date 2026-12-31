@@ -18,6 +18,26 @@ python -m venv .venv
 
 Use the environment's Python kernel and run all cells in order. The OpenCV dependency resizes images. The notebook never requests camera access. Edit photo_path in section 6 to test an additional tile or carpet photograph. For a command-line run, use python execute_study.py with the same dependencies. This executes the cells and replaces the notebook with fresh outputs. All training runs use fixed seeds, but hardware can affect floating-point results.
 
+## Real photographs at 224 × 224
+
+Use section 9 of the notebook to classify a new tile or carpet photograph with [DuneSense224.keras](outputs/advanced/DuneSense224.keras). The input is a batch of RGB images on a 0–255 scale. A positive output means carpet. The margin is not a probability.
+
+The frozen MobileNetV2 and trained ridge classifier scored 149/149 on the previously used test split. Five folds grouped by appearance gave 1,279/1,320 (96.9%). These images share environments. Neither check establishes accuracy in unseen buildings. A separate comparison against the Zenodo release found 104 additional carpet images after filtering. All were classified as carpet. This single-class check is excluded from accuracy estimates.
+
+The course ZIP includes the selected feature cache, held-out pixels and labeled split. The notebook refits the head, runs the grouped analysis and reloads the complete model. For a fresh backbone comparison, restore the source archive as data/raw/floors-main.zip and the GitHub recursive tree as data/raw/indoor-tree.json alongside the processed split. Use a fresh outputs/advanced directory and run these commands in order. The first extraction requires Keras ImageNet weights.
+
+```powershell
+python -m models.floor224
+python -m models.transfer224
+python -m models.texture_head
+python -m models.export224
+python -m models.floor_audit
+```
+
+For the optional release comparison, place IndoorSurfaceDataset.zip from reference 1 in outputs/advanced/indoor-full.zip and run python -m models.extra_floor_check. The distributed held-out RGB images and feature cache are resized or derived from reference 1 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+To verify the grouped result from the public repository alone, run `python -m models.floor_audit` in DuneSense. The public copy includes labels, split assignments, cached MobileNetV2 features and test pixels. The full notebook also needs the processed images and RoboBATT data in the course ZIP.
+
 ## How to interpret the files
 
 - outputs/indoor/extended.keras is the 58,498-parameter deployed spatial CNN. The browser uses a carpet decision weight of 1.75.
