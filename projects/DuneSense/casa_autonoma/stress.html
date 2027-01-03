@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>DuneSense camera comparison</title>
+<canvas id="world"></canvas><pre id="report">Loading...</pre>
+<script src="vendor/three.min.js"></script><script src="sim.js"></script><script src="villa.js"></script>
+<script src="neural-data.js"></script><script src="neural.js"></script><script src="mobile.js"></script>
+<script>
+async function compare(){
+ const view=Villa.create(document.getElementById('world')),sim=new Casa.Simulation(),ai=CasaAI.create(CasaWeights)
+ view.quality='Eco';view.draw(sim,0)
+ const rows=[],missions=[]
+ const display=document.getElementById('report')
+ async function sample(p){
+   if(location.search==='?multi'){
+     const r=await MobileFloor.predict(view.floorFrame(p,224),'/multi')
+     return {multi:r.label,ms:r.ms}
+   }
+   if(location.search==='?candidate'){
+     const r=await MobileFloor.predict(view.floorFrame(p,224),'/candidate')
+     return {candidate:r.label,confidence:r.confidence,ms:r.ms}
+   }
+   const a=view.floorFrame(p),b=view.floorFrame(p,224)
+   const t=performance.now(),s=ai.visual(a),ms=performance.now()-t
+   const r=await (await fetch('/audit',{method:'POST',body:b})).json()
+   if(r.engine!=='Lite')throw Error('Lite unavailable')
+   return {compact:s.label,lite:r.margin>0?'CARPET':'TILE',keras:r.reference>0?'CARPET':'TILE',delta:Math.abs(r.reference-r.margin),ms:r.ms}
+ }
+ await sample({x:0,z:0,yaw:0})
+ for(const [style,light] of [[0,0],[0,1],[0,2],[0,3],[1,0],[2,0],[1,2],[2,3]]){
+   view.environment(style,light)
+   for(const rug of [false,true]){
+     let count=0
+     for(let i=1001;i<1500&&count<32;i++){
+       const x=((i*.61803399)%1-.5)*(rug?6.8:23)
+       const z=(i*.41421356%1)*(rug?3.1:15.5)-(rug?1.35:4)
+       if(!rug&&Math.abs(x)<4.3&&Math.abs(z-.2)<2.45)continue
+       const p={x,z,yaw:i*1.51}
+       if(Casa.blocked(p,sim.objects,.43)||Casa.dist(p,Casa.dock)<1.2)continue
+       rows.push({style,light,truth:rug?'CARPET':'TILE',...p,...await sample(p)})
+       count++;display.textContent=rows.length+' / 512'
+     }
+     if(count!==32)throw Error('Missing poses')
+   }
+ }
+ window.result=rows
+}
+compare().catch(e=>window.failure=e.stack)
+</script>

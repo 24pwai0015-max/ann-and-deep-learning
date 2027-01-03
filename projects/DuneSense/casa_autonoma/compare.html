@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>DuneSense camera comparison</title>
+<canvas id="world"></canvas><pre id="report">Loading…</pre>
+<script src="vendor/three.min.js"></script><script src="sim.js"></script><script src="villa.js"></script>
+<script src="neural-data.js"></script><script src="battery-extra.js"></script><script src="neural.js"></script><script src="mobile.js"></script>
+<script>
+async function compare(){
+ const view=Villa.create(document.getElementById('world')),sim=new Casa.Simulation(),ai=CasaAI.create(CasaWeights)
+ view.quality='Eco';view.draw(sim,0)
+ const rows=[],missions=[]
+ const display=document.getElementById('report')
+ async function sample(p){
+   const a=view.floorFrame(p),b=view.floorFrame(p,224)
+   const t=performance.now(),s=ai.visual(a),ms=performance.now()-t
+   return {compact:s.label,compactMs:ms,support:s.support,...await MobileFloor.predict(b)}
+ }
+ await sample({x:0,z:0,yaw:0})
+ for(const night of [false,true]){
+   view.night(night)
+   for(const rug of [false,true]){
+     let count=0
+     for(let i=1001;i<1500&&count<32;i++){
+       const x=((i*.61803399)%1-.5)*(rug?6.8:23)
+       const z=(i*.41421356%1)*(rug?3.1:15.5)-(rug?1.35:4)
+       if(!rug&&Math.abs(x)<4.3&&Math.abs(z-.2)<2.45)continue
+       const p={x,z,yaw:i*1.51}
+       if(Casa.blocked(p,sim.objects,.43)||Casa.dist(p,Casa.dock)<1.2)continue
+       rows.push({night,truth:rug?'CARPET':'TILE',...p,...await sample(p)})
+       count++;display.textContent=rows.length+' / 128'
+     }
+     if(count!==32)throw Error('Missing poses')
+   }
+ }
+ window.samples=rows
+ view.night(false)
+ for(const mode of ['compact','mobile']){
+   const models=MobileFloor.attach(CasaAI.villa(CasaWeights,view,Casa.dock),view,mode)
+   const rover=new Casa.Simulation(models)
+   rover.order('water','Lorenzo')
+   let frames=0,seen=null,carpet=0
+   for(let i=0;i<3600&&!rover.done;i++){
+     if(models.pending)await models.pending
+     if(mode==='mobile'){
+       models.evaluate(rover.bot,rover.time+1/30)
+       if(models.pending)await models.pending
+       if(models.unavailable)throw Error('Inference failed')
+     }
+     rover.tick()
+     if(i%90===0)view.draw(rover,rover.time)
+     const p=rover.ai.photo
+     if(p!==seen&&p.rgb){frames++;carpet+=+(p.label==='CARPET');seen=p
+       if(mode==='mobile'&&!p.mobile)throw Error('Unexpected fallback')}
+   }
+   missions.push({mode,seconds:rover.time,contacts:rover.contacts,recipient:rover.deliveries.water,frames,carpet})
+ }
+ window.result={rows,missions};display.textContent=JSON.stringify(missions)
+}
+compare().catch(e=>window.failure=e.stack)
+</script>

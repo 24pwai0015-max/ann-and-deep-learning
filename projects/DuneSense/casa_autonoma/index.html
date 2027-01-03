@@ -16,8 +16,9 @@
     <div id="models">
       <canvas id="photo" width="32" height="32" aria-label="Live downward-facing virtual camera"></canvas>
       <div><div class="source">LIVE FLOOR CAMERA</div>
-        <div>Indoor CNN <strong id="vision"></strong></div>
-        <div>MLP replay <strong id="reserve"></strong></div>
+        <div><span id="cnnName">Indoor CNN</span> <strong id="vision"></strong></div>
+        <div id="pair" hidden></div>
+        <div>Dual MLP <strong id="reserve"></strong></div>
       </div>
     </div>
   </section>
@@ -57,9 +58,11 @@
     <div id="views" hidden>
       <small>CAMERA</small><h2>Explore the villa</h2>
       <div id="cameras"></div>
-      <p>Drag to look around. Scroll to zoom. Use WASD in free camera. Press H to hide the interface and H again to restore it.</p>
+      <p>Press 4 for Director tracking or 1 for Follow. Drag to look around. Scroll to zoom. Use WASD in free camera. Press H to hide the interface and H again to restore it.</p>
       <label class="check"><input type="checkbox" id="route" checked>Show planned route</label>
       <label class="check"><input type="checkbox" id="night">Evening lights</label>
+      <label>Floor finishes<select id="finish"><option>Marble and brocade</option><option>Grey ceramic and navy weave</option><option>Brown tile and sand weave</option></select></label>
+      <label>Lighting test<select id="lightTest"><option>Follow evening switch</option><option>Dim cool</option><option>Bright warm</option></select></label>
       <label>Rendering quality<select id="quality"><option>Auto</option><option>Eco</option><option>High</option></select></label>
     </div>
     <div id="tools" hidden>
@@ -78,6 +81,8 @@
       <button id="reset" class="gold">Reset simulation</button>
     </div>
     <div id="lab" hidden>
+      <label id="modeBox" hidden>Floor model (restarts mission)<select id="cnnMode"><option value="live">MobileNetV2 · live</option><option value="multi">Carpet / tile / wood · research</option><option value="adaptive">Retrained · experimental</option><option value="compact">Spatial CNN · 32 px</option><option value="compare">Compare · spatial drives</option><option value="mobile">MobileNetV2 drives · experimental</option></select></label>
+      <p id="mobileHelp" hidden>Live and experimental modes slow down on unfamiliar inputs. The experimental model also slows below 85% estimated confidence. Its scores are unreliable on unfamiliar textures. Both cameras see the same floor patch. The preview shows the 32 px input. MobileNetV2 reads 224 px. Binary positive margins indicate carpet. Three-class mode reports the gap between the two highest scores and caps speed at 0.70 m/s. Margin size is not a probability. Three-class predictions on unfamiliar frames are tentative. A connection failure restores spatial control.</p>
       <small>SIMULATED TELEMETRY</small><h2>Research monitor</h2>
       <div id="values"></div><canvas id="graph" width="640" height="144"></canvas>
       <div class="legend"><span>Battery 0–100%</span><span>Current 0–5 A</span><span>Speed 0–1.5 m/s</span></div>
@@ -89,11 +94,11 @@
       <p>Gold marks time spent in each area. The cyan line traces the actual route. The graph above shows up to 50 seconds of readings.</p>
       <h3>How the robot decides</h3>
       <p>Live reserve uses simulated voltage and current. After three seconds it projects another 15 seconds at the recent average load. A forecast of 20% or less requests docking independently of the battery replay.</p>
-      <p>The Spatial CNN reads a 32 × 32 view under the rover. It learned tile and carpet from real photos. Marble-style tiles count as tile and the woven rug counts as carpet. The controller slows on carpet or when the score is below 70%. The terrace and charger are outside the model’s scope. A* uses the floor plan for steering.</p>
-      <p>The Residual MLP predicts charge five minutes ahead on a recording from two RoboBATT packs. The robot applies the predicted drop to its simulated charge. This reserve estimate limits speed at 25% and triggers a return at 20.25%. It is a replay scenario, not a calibrated villa runtime estimate.</p>
+      <p>In spatial mode, the CNN reads a 32 × 32 view under the rover. It learned tile and carpet from real photos. Marble-style tiles count as tile and the woven rug counts as carpet. The controller slows on carpet or when the score is below 70%. The terrace and charger are outside the model’s scope. A* uses the floor plan for steering.</p>
+      <p>The two-MLP ensemble predicts charge five minutes ahead on a recording from two RoboBATT packs. The robot applies the predicted drop to its simulated charge. This reserve estimate limits speed at 25% and triggers a return at 20.25%. It is a replay scenario, not a calibrated villa runtime estimate.</p>
     </div>
   </aside>
 </div>
-<script src="vendor/three.min.js"></script><script src="neural-data.js"></script><script src="neural.js"></script>
-<script src="sim.js"></script><script src="villa.js"></script><script src="app.js"></script>
+<script src="vendor/three.min.js"></script><script src="neural-data.js"></script><script src="battery-extra.js"></script><script src="neural.js"></script>
+<script src="sim.js"></script><script src="villa.js"></script><script src="mobile.js"></script><script src="app.js"></script>
 </body></html>

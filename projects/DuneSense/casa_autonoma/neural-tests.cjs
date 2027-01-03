@@ -1,7 +1,15 @@
 'use strict'
 const assert=require('node:assert/strict')
 const Casa=require('./sim.js'),data=require('./neural-data.js')
-const ai=require('./neural.js').create(data)
+const extra=require('./battery-extra.js')
+const ai=require('./neural.js').create(data,null,extra)
+const legacy=require('./neural.js').create(data,null,null)
+assert.equal(extra.expected.length,data.windows.length)
+for(const [i,v] of extra.expected.entries())assert.ok(Math.abs(v-ai.projected(i))<.00002)
+const sharpAI=require('./neural.js').create(data,null,extra,true)
+const expectedSharp=require('./sharp-reference.json')
+assert.equal(expectedSharp.length,data.windows.length)
+for(const [i,v] of expectedSharp.entries())assert.ok(Math.abs(v-sharpAI.projected(i))<.00002)
 if(process.argv.includes('--keras')){
   const targets=require('../outputs/casa_autonoma/keras.json')
   assert.deepEqual(targets.digest,data.digest)
@@ -13,7 +21,7 @@ if(process.argv.includes('--keras')){
     assert.equal(y.label,data.labels[p.scores[1]*data.carpetWeight>p.scores[0]?1:0])
     cnnError=Math.max(cnnError,...p.scores.map((v,k)=>Math.abs(y.scores[k]-v)))
   }
-  for(const [i,y] of targets.forecasts.entries())mlpError=Math.max(mlpError,Math.abs(y-ai.projected(i)))
+  for(const [i,y] of targets.forecasts.entries())mlpError=Math.max(mlpError,Math.abs(y-legacy.projected(i)))
   console.log('Maximum absolute errors against Keras',{cnnError,mlpError})
   assert.ok(cnnError<.00002&&mlpError<.00002)
 }
@@ -34,7 +42,7 @@ if(process.argv.includes('--camera')){
   const html=fs.readFileSync(require.resolve('../outputs/casa_autonoma/floor-check.html'),'utf8')
   const samples=JSON.parse(html.match(/<pre id="report">(.*?)<\/pre>/)[1])
   let index=0
-  models=require('./neural.js').create(data,()=>Buffer.from(samples[index++%samples.length].rgb,'base64'))
+  models=require('./neural.js').create(data,()=>Buffer.from(samples[index++%samples.length].rgb,'base64'),extra)
 }
 const m=new Casa.Simulation(models)
 m.order('water','Lorenzo')

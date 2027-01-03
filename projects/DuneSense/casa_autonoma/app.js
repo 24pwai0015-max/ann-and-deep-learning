@@ -3,9 +3,18 @@
 const by=id=>document.getElementById(id)
 function startCasa(){
  const view=Villa.create(by('world'))
- const models=CasaAI.villa(CasaWeights,view,Casa.dock)
+ const local=location.origin==='http://127.0.0.1:8767'
+ const requested=new URLSearchParams(location.search).get('cnn')
+ const mode=local&&['mobile','compare','adaptive','live','multi'].includes(requested)?requested:'compact'
+ const sharp=new URLSearchParams(location.search).get('battery')==='sharp'
+ const models=MobileFloor.attach(CasaAI.villa(CasaWeights,view,Casa.dock,sharp),view,mode)
+ by('modeBox').hidden=by('mobileHelp').hidden=!local
+ by('cnnMode').value=mode
+ by('cnnMode').onchange=()=>location.href='index.html?cnn='+by('cnnMode').value+(sharp?'&battery=sharp':'')+(view.mode===4?'&film=1':'')+'#delivery'
+ by('pair').hidden=mode==='compact'
+ const describe=p=>!p.rgb?'Outside scope':p.unfamiliar?(p.mobile&&mode==='multi'?'Unknown · '+p.mobile.label+'?':'Unknown · slow'):p.live&&p.support!==null?(p.support<.85?'Unsure · ':'')+p.label+' · '+Math.round(p.support*100)+'%':p.support===null?p.label+' · '+p.mobile.margin.toFixed(2):p.label+' · '+Math.round(p.support*100)+'%'
  let sim=new Casa.Simulation(models),paused=false,speed=1,tab='',timer,placing=false,lastMessage=0,ctxAudio
- const keys=new Set(), names=['Follow rover','First person','Floor plan','Cinematic orbit','Range sensors','Free camera']
+ const keys=new Set(), names=['Follow rover','First person','Floor plan','Director tracking','Range sensors','Free camera']
  const fmt=n=>n.toFixed(1), point=Casa.pt
  const options=(id,items)=>items.forEach(([key,label])=>by(id).add(new Option(label,key)))
  options('who',sim.people.map(p=>[p.name,p.name]))
@@ -37,6 +46,7 @@ function startCasa(){
  document.querySelector('.close').onclick=()=>panel()
  function camera(n){
    view.setMode(n);placing=false;panel()
+   document.body.classList.toggle('director',n===4)
    Array.from(by('cameras').children).forEach((b,i)=>b.classList.toggle('on',i+1===n))
  }
  names.forEach((name,i)=>{
@@ -96,8 +106,8 @@ function startCasa(){
  })
  button('fault',()=>{sim.fault=!sim.fault;sim.log(sim.fault?'Drive disabled':'Drive restored');update()})
  check('roaming',v=>sim.roaming=v);check('auto',v=>{sim.autocall=v;sim.nextCall=sim.time+4})
- check('route',v=>view.route=v);check('night',v=>{view.night(v);models.invalidate()});check('sound',()=>tone())
- by('quality').onchange=e=>view.quality=e.target.value
+ check('route',v=>view.route=v);check('night',applyEnvironment);check('sound',()=>tone())
+ by('quality').onchange=e=>{eco=false;view.quality=e.target.value}
  button('reset',()=>{
    sim=new Casa.Simulation(models);paused=false;speed=1;lastMessage=0;by('speed').textContent='1×'
    by('auto').checked=false;by('roaming').checked=true;by('urgent').checked=false
@@ -107,7 +117,7 @@ function startCasa(){
    const rows=sim.samples,cols=Object.keys(rows[0]||{})
    if(!cols.length){notify('Wait for the first telemetry reading.');return}
    const data=type==='csv'?[cols.join(','),...rows.map(r=>cols.map(k=>r[k]).join(','))].join('\r\n'):
-     JSON.stringify({source:'Casa Autonoma 3D simulation',units:'m, s, rad, A, V, Wh',checkpoints:CasaWeights.digest,inputs:'Rendered floor camera and RoboBATT replay',missions:sim.history,events:sim.events,telemetry:rows},null,2)
+     JSON.stringify({source:'Casa Autonoma 3D simulation',units:'m, s, rad, A, V, Wh',checkpoints:{...CasaWeights.digest,batteryDecoder:sharp?'standard43 T=0.2':'residual44+standard43 T=0.5',requestedCNN:mode,spatialFallback:!!models.unavailable},inputs:'Rendered floor camera and RoboBATT replay',missions:sim.history,events:sim.events,telemetry:rows},null,2)
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:type==='csv'?'text/csv':'application/json'}))
    a.download='Casa-simulation-'+Date.now()+'.'+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
@@ -170,12 +180,12 @@ function startCasa(){
    g.stroke();g.translate(b.x,b.z);g.rotate(-b.yaw)
    g.fillStyle='#90ffde';g.beginPath();g.moveTo(0,.93);g.lineTo(-.58,-.59);g.lineTo(0,-.34);g.lineTo(.58,-.59);g.closePath();g.fill()
  }
- let fps=0
+ let eco=false,fps=0
  function research(){
    const b=sim.bot
    const {photo,window,start,forecast,reserve,limit}=sim.ai
    const cells=[['Elapsed',fmt(sim.time)+' s'],['Frame rate',fps+' fps'],['Position (x, z)',fmt(b.x)+', '+fmt(b.z)+' m'],
-     ['Floor frame #'+photo.id,photo.rgb?photo.label+' · '+Math.round(100*photo.support)+'%':'Outside scope'],
+     ['Floor frame #'+photo.id,describe(photo)],
      ['Auto speed target','≤ '+limit.toFixed(2)+' m/s'],
      ['RoboBATT #'+window+' · 5 min',fmt(start)+'% → '+fmt(forecast)+'%'],
      ['Adjusted reserve',sim.charging?'Charging':fmt(reserve)+'%'],
@@ -208,6 +218,13 @@ function startCasa(){
    for(const p of sim.trail)h.lineTo(p.x,p.z)
    h.stroke()
  }
+ function applyEnvironment(){
+   const night=by('night').checked,light=by('lightTest').selectedIndex
+   view.night(night)
+   view.environment(by('finish').selectedIndex,light?light+1:+night)
+   models.invalidate()
+ }
+ by('finish').onchange=by('lightTest').onchange=applyEnvironment
  let lastPhoto=null
  function update(){
    const b=sim.bot,job=sim.active,active=!!(sim.goal||job||sim.divert||sim.manual)
@@ -218,7 +235,15 @@ function startCasa(){
        img.data.set(photo.rgb.subarray(i*3,i*3+3),4*i);img.data[4*i+3]=255
      }
      g.putImageData(img,0,0);lastPhoto=photo
-     by('vision').textContent=photo.rgb?photo.label+' · '+Math.round(photo.support*100)+'%':'Outside scope'
+     by('vision').textContent=describe(photo)
+   }
+   if(mode!=='compact'){
+     const mobile=(mode==='mobile'||photo.live||photo.unfamiliar)&&!models.unavailable
+     by('cnnName').textContent=mobile?'MobileNetV2':'Spatial'
+     by('vision').textContent=describe(photo)
+     const prior=models.latest
+     const pending=prior?'Last #'+prior.id+' · '+(prior.unknown?'Unknown':prior.r.label)+' · '+prior.r.ms.toFixed(0)+' ms':'Comparing…'
+     by('pair').textContent=models.unavailable?'Offline · spatial fallback':!photo.rgb?'':!photo.mobile?pending:(mobile?'Spatial '+photo.compact:'MobileNetV2 '+photo.mobile.label)+' · '+photo.mobile.ms.toFixed(1)+' ms (224 px)'
    }
    by('reserve').textContent=sim.charging?'Charging':fmt(reserve)+'% reserve'
    const title='Casa Autonoma 3D · '+(paused?'Paused':sim.status)+' · CNN + MLP'
@@ -259,24 +284,39 @@ function startCasa(){
    drawMap()
  }
  by('jobs').onclick=e=>{if(e.target.dataset.job!==undefined){sim.queue.splice(+e.target.dataset.job,1);update()}}
- let prev=performance.now(),elapsed=0,frames=0,total=0,acc=0,stamp=0
+ let lastDraw=-Infinity,prev=performance.now(),elapsed=0,frames=0,total=0,acc=0,stamp=0
  const input=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
  function loop(now){
    const real=Math.max(0,(now-prev)/1000),dt=clampTime(real);prev=now;frames++;total+=real
-   if(total>=1){fps=Math.round(frames/total);frames=0;total=0}
+   if(total>=1){
+     fps=Math.round(frames/total);frames=0;total=0
+     if(by('quality').value==='Auto'&&fps<19&&!eco){
+       view.quality='Eco';eco=true
+     }
+   }
    const forward=input('KeyW','KeyS'),left=input('KeyA','KeyD')
    if(view.mode===6)view.fly(forward,-left,dt)
    if(!paused){
      elapsed+=dt;acc+=dt*speed
-     while(acc>=1/30){
+     const asyncMode=mode==='multi'||mode==='adaptive'||mode==='live'
+     if(asyncMode&&models.pending&&eco)acc=Math.min(acc,1/30)
+     if(!asyncMode&&models.pending)acc=Math.min(acc,1/30)
+     while(acc>=1/30&&(asyncMode||!models.pending)){
+       if(!asyncMode&&mode!=='compact'){
+         models.evaluate(sim.bot,sim.time+1/30)
+         if(models.pending)break
+       }
        sim.tick(1/30,view.mode===6?{}:{v:forward*1.1,w:left*2.7})
        acc-=1/30
      }
    }
    if(now-stamp>=110){update();stamp=now}
-   view.draw(sim,elapsed);requestAnimationFrame(loop)
+   if(!models.pending||(!eco&&now-lastDraw>120)){view.draw(sim,elapsed);lastDraw=now
+       if(location.search.includes('benchmark=1'))window.dispatchEvent(new CustomEvent('villaFrame',{detail:{done:sim.done,contacts:sim.contacts,water:sim.deliveries.water,failed:sim.failed,offline:!!models.unavailable}}))}
+   requestAnimationFrame(loop)
  }
  function clampTime(dt){return Math.max(0,Math.min(.25,dt))}
+ if(new URLSearchParams(location.search).has('film'))camera(4)
  if(location.hash==='#delivery')order('water','Lorenzo')
  by('loading').hidden=true;by('hud').hidden=false;update();requestAnimationFrame(loop)
 }

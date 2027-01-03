@@ -1,0 +1,62 @@
+{
+  "validation": [
+    {
+      "weight": 0.5,
+      "exponent": 2,
+      "score": 0.19752493894671663,
+      "mae": 0.0867174005561017,
+      "rmse": 0.2139555223106096,
+      "low_mae": 0.10090131786548429,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 30,
+        "missed": 0,
+        "early": 0
+      }
+    },
+    {
+      "weight": 0.0,
+      "exponent": 5.0,
+      "score": 0.18741686812144173,
+      "mae": 0.07704659990846394,
+      "rmse": 0.21895896886335647,
+      "low_mae": 0.09114672267054076,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 30,
+        "missed": 0,
+        "early": 0
+      }
+    }
+  ],
+  "routine_b": [
+    {
+      "weight": 0.5,
+      "exponent": 2,
+      "score": 0.13848793133397938,
+      "mae": 0.06778670727907361,
+      "rmse": 0.13632701140184456,
+      "low_mae": 0.06468167797667183,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 1,
+        "missed": 0,
+        "early": 0
+      }
+    },
+    {
+      "weight": 0.0,
+      "exponent": 5.0,
+      "score": 0.12798968480183281,
+      "mae": 0.055686915995112066,
+      "rmse": 0.14801197448547654,
+      "low_mae": 0.052391916050120536,
+      "alerts": {
+        "margin_pp": 0.25,
+        "crossing_windows": 1,
+        "missed": 0,
+        "early": 0
+      }
+    }
+  ]
+}

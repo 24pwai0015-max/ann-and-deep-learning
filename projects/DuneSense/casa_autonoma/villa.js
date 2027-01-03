@@ -606,7 +606,7 @@ const Villa = (() => {
     return bake(g,false)
   }
   function create(canvas){
-    const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+    const renderer=new T.WebGLRenderer({canvas,antialias:!location.search.includes('film=1'),powerPreference:'high-performance'})
     const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.03,78)
     const blueprint=new T.OrthographicCamera(-20,20,15,-15,.1,64)
     blueprint.position.set(0,32,0)
@@ -630,6 +630,33 @@ const Villa = (() => {
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
     renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
     const {ceiling:roof,floor}=architecture(scene)
+    const original=[floor.material.map,brocade.map],finishes=[original]
+    function environment(style,light){
+      if(!finishes[style])finishes[style]=[false,true].map(rug=>{
+        const map=texture(512,512,(ctx,w,h)=>{
+          let state=style*100+(rug?11:29)
+          const noise=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
+          ctx.fillStyle=rug?(style===1?'#204458':'#c6a87d'):(style===1?'#b8bec3':'#604e49')
+          ctx.fillRect(0,0,w,h)
+          for(let j=0;j<28000;j++){
+            ctx.fillStyle=noise()<.5?'#ffffff30':'#100c142e'
+            const x=noise()*w,y=noise()*h
+            if(rug)ctx.fillRect(x,y,style===1?6:2,style===1?2:7)
+            else ctx.fillRect(x,y,noise()*3,noise()*3)
+          }
+          ctx.strokeStyle=rug?'#ffffff33':'#282323aa'
+          ctx.lineWidth=rug?1:3
+          const step=rug?8:128
+          for(let j=0;j<w;j+=step){
+            ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j,h);ctx.moveTo(0,j);ctx.lineTo(w,j);ctx.stroke()
+          }
+        })
+        map.repeat.copy(original[+rug].repeat);return map
+      })
+      ;[floor.material.map,brocade.map]=finishes[style]
+      const [a,b,c,d,color]=[[1.53,2.33,.77,10,0xfff4ea],[.57,.22,.77,32,0xfff4ea],[.32,.08,.19,3,0x839dff],[1.7,3.7,.9,28,0xffbb86]][light]
+      hemi.intensity=a;sun.intensity=b;fill.intensity=c;lamp.intensity=d;hemi.color.set(color)
+    }
     // A reduced-resolution mirrored pass gives polished marble a soft reflection.
     // It is skipped in Eco mode and for overhead views.
     const mirror=new T.PerspectiveCamera(),targetTex=new T.WebGLRenderTarget(384,216)
@@ -661,7 +688,7 @@ const Villa = (() => {
     let oldExtras='',mode=1,orbit=0,zoom=1,height=.41,quality='Auto',topAngle=0,showRoute=true
     const free=new T.Vector3(0,2,4.6),matrix=new T.Matrix4()
     function resize(){
-      const ratio=quality==='High'?1.22:quality==='Eco'?.63:.89
+      const ratio=quality==='High'?1.22:quality==='Eco'?.55:.89
       const pixels=quality==='High'?2200000:quality==='Eco'?440000:990000
       renderer.setPixelRatio(Math.min(ratio,Math.sqrt(pixels/(innerWidth*innerHeight))))
       renderer.setSize(innerWidth,innerHeight,false)
@@ -669,9 +696,12 @@ const Villa = (() => {
       camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
     }
     addEventListener('resize',resize);resize()
-    function setMode(n){mode=n;orbit=0;zoom=1;height=.41}
+    const wallsForCamera=fixtures.filter(f=>['wall','stair','shelf','fireplace','garage','entry','store','cabinet','wardrobe'].includes(f.kind))
+    let chase=null
+    function setMode(n){chase=null;mode=n;orbit=0;zoom=1;height=.41}
     function positionCamera(m,t){
       const b=m.bot
+      const now=performance.now(),dt=chase?clamp((now-chase.now)/1000,0,.12):0
       camera.up.set(0,1,0)
       const focus=new T.Vector3(b.x,.82,b.z),p=focus.clone()
       roof.visible=mode!==3;bot.root.visible=mode!==2
@@ -684,34 +714,61 @@ const Villa = (() => {
         return
       }else if(mode===2){
         p.y=.94;focus.set(b.x+Math.sin(b.yaw+orbit),.78+height-.41,b.z+Math.cos(b.yaw+orbit));fov=78
-      }else if(mode===4){
-        p.set(b.x+Math.sin(.18*t+orbit)*4*zoom,1.48,b.z+Math.cos(.18*t+orbit)*4*zoom)
       }else if(mode===6){
         p.copy(free);focus.set(free.x+Math.sin(orbit),free.y+height-.41,free.z-Math.cos(orbit))
-      }else if(!m.active&&!m.goal&&!m.manual&&m.metres<.06&&orbit===0&&zoom===1&&height===.41){
-        p.set(-.94,1.44,6.14);focus.set(-.62,1.25,.38);fov=67
-      }else{
-        const ang=b.yaw+orbit+(mode===1&&m.status==='Delivered'?1.14:m.cargo&&mode===1?.91:0)
-        const radius=3.36*zoom
-        p.set(b.x-Math.sin(ang)*radius,clamp(.82+radius*(height+(m.cargo?.14:0)),1,4.04),b.z-Math.cos(ang)*radius)
-        focus.y=.666
-        if(mode===5)p.y=3.62
-      }
-      if(mode!==2&&mode!==3&&mode!==6){
-        const length=focus.distanceTo(p)
-        const cameraBlocks=fixtures.filter(f=>['wall','stair','shelf','fireplace','garage','entry','store'].includes(f.kind))
-        if(m.door)cameraBlocks.push({x:-6,z:2.4,w:.22,d:2.15})
-        for(let s=.32;s<length;s+=.1){
-          const v=focus.clone().lerp(p,s/length)
-          if(cameraBlocks.some(r=>Math.abs(v.x-r.x)<r.w/2+.25&&Math.abs(v.z-r.z)<r.d/2+.25)){
-            p.lerp(focus,1-Math.max(.12,s-.16)/length);p.y=Math.max(2.04,p.y);break
+      }else if(mode===1||mode===4){
+        const film=mode===4
+        const waypoint=m.path.find(q=>Math.hypot(q.x-b.x,q.z-b.z)>.48)
+        const heading=waypoint&&!m.manual?Math.atan2(waypoint.x-b.x,waypoint.z-b.z):b.yaw
+        const delta=x=>Math.atan2(Math.sin(x),Math.cos(x))
+        const beat=m.done?'arrival':m.dwell?'pickup':m.cargo?'return':'approach'
+        const bias=film?({arrival:1.95,pickup:1.22,return:-.83,approach:.62})[beat]:.12
+        const intended=heading+orbit+bias
+        const length=(film?(m.dwell||m.done?2.65:4.05):3.62)*zoom
+        const blockers=m.door?[...wallsForCamera,{x:-6,z:2.4,w:.22,d:2.15}]:wallsForCamera
+        function roomAt(angle){
+          const dx=-Math.sin(angle),dz=-Math.cos(angle)
+          let stop=length
+          for(const r of blockers){
+            const x=r.x-b.x,z=r.z-b.z,w=r.w*.5+.19,d=r.d*.5+.19
+            if(Math.abs(x)>length+w||Math.abs(z)>length+d)continue
+            const ax=(x-w)/(dx||1e-9),bx=(x+w)/(dx||1e-9)
+            const az=(z-d)/(dz||1e-9),bz=(z+d)/(dz||1e-9)
+            const enter=Math.max(Math.min(ax,bx),Math.min(az,bz))
+            const exit=Math.min(Math.max(ax,bx),Math.max(az,bz))
+            if(exit>=Math.max(.02,enter))stop=Math.min(stop,Math.max(.05,enter-.09))
           }
+          return stop
         }
-        if(mode===1&&m.status==='Delivered'&&m.newest){
-          const guest=m.people.find(who=>who.name===m.newest.who)
-          focus.x+=(guest.x-focus.x)*.44;focus.z+=(guest.z-focus.z)*.44;focus.y=.897
-          p.y=Math.max(p.y,2.28)
+        if(!chase||chase.sim!==m||Math.hypot(chase.x-b.x,chase.z-b.z)>2)
+          chase={sim:m,yaw:intended,x:b.x,z:b.z,r:length,h:film?1.25:2.1,now,aim:0,guest:0,side:0}
+        // Prefer a stable shoulder. Change sides only if the extra sightline warrants it.
+        let best=-Infinity,side=0
+        for(const offset of [0,.48,-.48,1,-1,1.57,-1.57,2.35,-2.35,Math.PI]){
+          const angle=intended+offset
+          const score=roomAt(angle)-.65*Math.abs(offset)-.25*Math.abs(delta(angle-chase.yaw))+(offset===chase.side?.32:0)
+          if(score>best){best=score;side=offset}
         }
+        chase.side=side
+        const turn=delta(intended+side-chase.yaw),slew=film?1.32:2.05
+        chase.yaw+=clamp(turn*(1-Math.exp(-dt*(film?2.3:4))),-slew*dt,slew*dt)
+        const sx=Math.sin(chase.yaw),sz=Math.cos(chase.yaw)
+        const clearance=roomAt(chase.yaw)
+        const ease=1-Math.exp(-dt*8)
+        chase.x+=(b.x-chase.x)*ease;chase.z+=(b.z-chase.z)*ease;chase.now=now
+        chase.r=Math.min(clearance,chase.r+(clearance-chase.r)*(1-Math.exp(-dt*2.1)))
+        const tight=clamp((2.65-chase.r)/2.4,0,1)
+        const desired=clamp((film?(m.done?1.23:1.42):2.1)+(height-.41)*3+1.85*tight,1,3.75)
+        chase.h=Math.max(1.1+1.45*tight,chase.h+(desired-chase.h)*(1-Math.exp(-dt*3.8)))
+        p.set(b.x-sx*chase.r,chase.h,b.z-sz*chase.r)
+        chase.aim+=((m.done||m.dwell?0:Math.min(.72,chase.r*.21))-chase.aim)*ease
+        focus.set(chase.x+sx*chase.aim,.65,chase.z+sz*chase.aim)
+        const guest=m.done&&m.newest&&m.people.find(person=>person.name===m.newest.who)
+        chase.guest+=((guest?.38:0)-chase.guest)*(1-Math.exp(-dt*1.6))
+        if(guest){focus.x+=(guest.x-focus.x)*chase.guest;focus.z+=(guest.z-focus.z)*chase.guest;focus.y+=chase.guest*.57}
+        fov=(film?43:55)+tight*12
+      }else{
+        p.set(b.x-Math.sin(b.yaw+orbit)*3.36*zoom,3.62,b.z-Math.cos(b.yaw+orbit)*3.36*zoom)
       }
       camera.position.copy(p);camera.lookAt(focus)
       if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
@@ -795,7 +852,11 @@ const Villa = (() => {
     const down=new T.OrthographicCamera(-.28,.28,.28,-.28,.01,.4)
     const sensor=new T.WebGLRenderTarget(32,32,{colorSpace:T.SRGBColorSpace})
     const pixels=new Uint8Array(32*32*4)
-    function floorFrame(b){
+    let high
+    function floorFrame(b,n=32){
+      if(n!==32&&n!==224)throw Error('Unsupported sensor size')
+      if(n===224&&!high)high={target:new T.WebGLRenderTarget(n,n,{colorSpace:T.SRGBColorSpace}),buffer:new Uint8Array(n*n*4)}
+      const targetBuffer=n===32?sensor:high.target,buf=n===32?pixels:high.buffer
       down.position.set(b.x,.24,b.z)
       down.up.set(Math.sin(b.yaw),0,Math.cos(b.yaw))
       down.lookAt(b.x,0,b.z)
@@ -804,18 +865,20 @@ const Villa = (() => {
       try{
         overlay.forEach(g=>g.visible=false)
         reflection.value=0
-        renderer.setRenderTarget(sensor)
+        renderer.setRenderTarget(targetBuffer)
         renderer.render(scene,down)
-        renderer.readRenderTargetPixels(sensor,0,0,32,32,pixels)
+        renderer.readRenderTargetPixels(targetBuffer,0,0,n,n,buf)
       }finally{
         renderer.setRenderTarget(old)
         reflection.value=mix
         overlay.forEach((g,i)=>g.visible=visible[i])
       }
-      const rgb=new Uint8Array(32*32*3)
-      for(let i=0;i<1024;i++){
-        const src=((31-(i>>5))*32+(i%32))*4
-        rgb.set(pixels.subarray(src,src+3),i*3)
+      const rgb=new Uint8Array(n*n*3)
+      for(let y=0;y<n;y++){
+        let src=(n-y-1)*n*4,dst=y*n*3
+        for(let x=0;x<n;x++,src+=4){
+          rgb[dst++]=buf[src];rgb[dst++]=buf[src+1];rgb[dst++]=buf[src+2]
+        }
       }
       return rgb
     }
@@ -831,7 +894,7 @@ const Villa = (() => {
       const q=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3())
       return q?pt(q.x,q.z):null
     }
-    return {draw,pick,floorFrame,setMode,get mode(){return mode},set quality(q){quality=q;resize()},
+    return {environment,draw,pick,floorFrame,setMode,get mode(){return mode},set quality(q){quality=q;resize()},
       get stats(){return renderer.info.render},set route(v){showRoute=v},
       drag(dx,dy){if(mode===3)topAngle+=dx*.004;else orbit+=(mode===6?1:-1)*dx*.006;height=clamp(height+(mode===2||mode===6?-1:1)*dy*.004,-.28,1.12)},
       zoom(v){zoom=clamp(zoom+v*.001,.47,1.9)},

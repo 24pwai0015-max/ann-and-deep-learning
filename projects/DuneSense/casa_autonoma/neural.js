@@ -66,10 +66,10 @@ const CasaAI=(()=>{
     const z=dense(dense(skip,b,silu),c).map((v,i)=>v+skip[i])
     return softmax(dense(dense(z,d,silu),e))
   }
-  function create(data,readFrame){
+  function create(data,readFrame,extra=typeof BatteryExtra==="undefined"?null:BatteryExtra,sharp=false){
     const blocks=data.blocks.map(unpack),{labels,windows}=data
     const head=net=>({...net,layers:net.layers.map(unpack)})
-    const cnn=head(data.cnn),mlp=head(data.mlp),battery=[]
+    const cnn=head(data.cnn),mlp=head(data.mlp),second=extra&&head(extra),battery=[]
     let last=null,frame=0
     function visual(rgb){
       if(!(rgb instanceof Uint8Array)||rgb.length!==3072)throw Error('Expected 32×32 RGB floor frame')
@@ -91,7 +91,14 @@ const CasaAI=(()=>{
       if(battery[i]!==undefined)return battery[i]
       const {x,ladder}=windows[i]
       return battery[i]=x.reduce((total,pack,j)=>{
-        const p=residual(pack,mlp)
+        let p=residual(pack,mlp)
+        if(second){
+          const [a,b,c]=second.layers
+          const q=softmax(dense(dense(dense(normalize(pack,second),a,relu),b,relu),c))
+          const weights=Array.from(p,(v,k)=>sharp?q[k]**5:(v+q[k])**2)
+          const sum=weights.reduce((a,b)=>a+b,0)
+          p=weights.map(v=>v/sum)
+        }
         return total+p.reduce((sum,v,k)=>sum+v*ladder[j][k],0)/2
       },0)
     }
@@ -100,18 +107,18 @@ const CasaAI=(()=>{
       const i=windows.reduce((best,row,j)=>Math.abs(row.start-bot.charge)<Math.abs(windows[best].start-bot.charge)?j:best,0)
       const start=windows[i].start, forecast=projected(i)
       const reserve=Math.max(0,bot.charge-(start-forecast))
-      const terrainLimit=photo.support<.70?.70:photo.label==='CARPET'?.82:1.35
+      const terrainLimit=photo.support!==null&&photo.support<.70?.70:photo.label==='CARPET'?.82:1.35
       const limit=Math.min(terrainLimit,reserve<=25?.62:1.35)
       return {photo,window:i,start,forecast,reserve,limit,returnEarly:reserve<=20+data.margin}
     }
     return {visual,projected,evaluate,invalidate:()=>{last=null}}
   }
-  function villa(data,view,dock){
+  function villa(data,view,dock,sharp=false){
     return create(data,b=>{
       // Suppress classification outside the indoor floor domain and over the dock.
       if(b.z< -4.3||Math.abs(b.x-dock.x)<.86&&Math.abs(b.z-dock.z)<.86)return null
       return view.floorFrame(b)
-    })
+    },undefined,sharp)
   }
   return {create,villa}
 })()
